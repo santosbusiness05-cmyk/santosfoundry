@@ -4,10 +4,10 @@ import { pbkdf2Sync } from "node:crypto";
 import { loginConfigurado, rotaLogin, rotaLogout, sessaoValida, senhaConfere } from "../src/rastreio/login.js";
 
 const salt = Buffer.from("salt-de-teste-com-24-bytes!");
-const hash = pbkdf2Sync("senha-correta-de-teste", salt, 600000, 32, "sha256");
+const hash = pbkdf2Sync("senha-correta-de-teste", salt, 100000, 32, "sha256");
 const envBase = {
   LOGIN_EMAIL: "santos@exemplo.com",
-  LOGIN_SENHA_HASH: `pbkdf2-sha256$600000$${salt.toString("base64url")}$${hash.toString("base64url")}`,
+  LOGIN_SENHA_HASH: `pbkdf2-sha256$100000$${salt.toString("base64url")}$${hash.toString("base64url")}`,
   LOGIN_SESSAO_SEGREDO: "segredo-de-sessao-de-teste-com-mais-de-32-caracteres",
 };
 
