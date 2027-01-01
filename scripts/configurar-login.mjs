@@ -11,7 +11,7 @@ import { spawn } from "node:child_process";
 import { pbkdf2Sync, randomBytes } from "node:crypto";
 import { createInterface } from "node:readline";
 
-const ITERACOES = 600000;
+const ITERACOES = 100000; // máximo aceito pelo WebCrypto do Cloudflare Workers
 const b64url = (bytes) => Buffer.from(bytes).toString("base64url");
 
 function perguntar(texto, { oculto = false } = {}) {
